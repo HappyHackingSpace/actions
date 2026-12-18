@@ -1,5 +1,7 @@
 # HappyHackingSpace Actions
 
+English · [Kurmancî](README.kmr.md)
+
 Shared GitHub Actions for HappyHackingSpace repositories.
 
 ## Dependabot auto-merge
