@@ -32,3 +32,14 @@ A PR is merged only when:
 3. [`pr/wait-checks`](pr/wait-checks) sees every other check on the PR pass. For ecosystems without a compat check (GitHub Actions, Gradle, NuGet, Swift, ...) at least one such check must exist.
 
 Merges use `GITHUB_TOKEN`, so they do not trigger `push` workflows.
+
+Private repositories should run it on the org's own runners, since GitHub-hosted minutes are billed for them:
+
+```yaml
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: HappyHackingSpace/actions/.github/workflows/dependabot-auto-merge.yaml@v1
+    with:
+      runs-on: hhs
+```

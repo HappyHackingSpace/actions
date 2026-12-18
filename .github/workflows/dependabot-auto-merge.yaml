@@ -11,6 +11,10 @@ on:
         description: "How long to wait for the other checks on the PR."
         type: number
         default: 60
+      runs-on:
+        description: "Runner label for every job. Private repositories pass `hhs` to use the org's own runners."
+        type: string
+        default: ubuntu-latest
 
 permissions: {}
 
@@ -18,7 +22,7 @@ jobs:
   metadata:
     # A human pushing to a Dependabot branch must not trigger an unattended merge.
     if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on }}
     permissions:
       pull-requests: read
     outputs:
@@ -30,7 +34,7 @@ jobs:
 
   compat-checks:
     needs: metadata
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on }}
     # Runs the updated dependency's install scripts, so it gets a read-only token and no merge rights.
     permissions:
       contents: read
@@ -48,7 +52,7 @@ jobs:
   merge:
     needs: [metadata, compat-checks]
     if: needs.metadata.outputs.update-type != 'version-update:semver-major'
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on }}
     permissions:
       checks: read
       contents: write
