@@ -12,7 +12,9 @@ on:
         type: number
         default: 60
       runs-on:
-        description: "Runner label for every job. Private repositories pass `hhs` to use the org's own runners."
+        # compat-checks runs the dependency's install scripts and merge holds write access, so a runner
+        # reused between jobs would let one tamper with the other. hhs gives every job a fresh machine.
+        description: "Runner label for every job. Must be ephemeral (a fresh machine per job). Private repositories pass `hhs`."
         type: string
         default: ubuntu-latest
 

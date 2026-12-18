@@ -33,7 +33,7 @@ A PR is merged only when:
 
 Merges use `GITHUB_TOKEN`, so they do not trigger `push` workflows.
 
-Private repositories should run it on the org's own runners, since GitHub-hosted minutes are billed for them:
+Private repositories should run it on the org's own runners, since GitHub-hosted minutes are billed for them. Any runner passed here must be ephemeral: the compatibility check runs the dependency's install scripts, so it must not share a machine with the job that merges.
 
 ```yaml
 jobs:
