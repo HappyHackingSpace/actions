@@ -43,3 +43,10 @@ jobs:
     with:
       runs-on: hhs
 ```
+
+If the build needs a file the repository does not commit, such as a frontend bundle that Go embeds, pass a `setup` command; it runs before the compatibility checks:
+
+```yaml
+    with:
+      setup: mkdir -p ui/dist && touch ui/dist/.gitkeep
+```
