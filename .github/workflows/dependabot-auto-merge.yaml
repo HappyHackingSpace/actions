@@ -17,6 +17,10 @@ on:
         description: "Runner label for every job. Must be ephemeral (a fresh machine per job). Private repositories pass `hhs`."
         type: string
         default: ubuntu-latest
+      setup:
+        description: "Shell command run before the compatibility checks, for files the build needs but the repository does not commit."
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -46,6 +50,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - if: inputs.setup != ''
+        env:
+          SETUP: ${{ inputs.setup }}
+        run: bash -euo pipefail -c "$SETUP"
       - id: compat
         uses: HappyHackingSpace/actions/dependabot/compat-checks@v1
         with:
