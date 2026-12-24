@@ -69,4 +69,4 @@ jobs:
     uses: HappyHackingSpace/actions/.github/workflows/link-check.yaml@v1
 ```
 
-Inputs: `paths` (default `'**/*.md'`), `extra-args` (passed to lychee, e.g. `--exclude twitter.com`).
+Inputs: `paths` (default `'**/*.md'`), `extra-args` (passed to lychee, e.g. `--exclude twitter.com`), `runs-on` (default `ubuntu-latest`; private repositories pass `hhs`).
