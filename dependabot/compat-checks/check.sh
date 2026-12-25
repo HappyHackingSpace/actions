@@ -87,6 +87,19 @@ check_pip() {
   done
 }
 
+check_dotnet() {
+  local projects
+  projects=$(files -name '*.sln' -o -name '*.slnx')
+  [[ -z "$projects" ]] && projects=$(files -name '*.csproj' -o -name '*.fsproj')
+  # Read line by line: solution paths may contain spaces.
+  while IFS= read -r project; do
+    [[ -n "$project" ]] || continue
+    echo "::group::dotnet $project"
+    dotnet test "$project"
+    echo "::endgroup::"
+  done <<< "$projects"
+}
+
 check_docker() {
   for file in $(files -name 'Dockerfile*' ! -name '*.dockerignore'); do
     echo "::group::docker $file"
@@ -110,6 +123,7 @@ case "$INPUT_ECOSYSTEM" in
   go_modules) check_go ;;
   uv) check_uv ;;
   pip) check_pip ;;
+  nuget) check_dotnet ;;
   docker) check_docker ;;
   docker_compose) check_docker_compose ;;
 esac
