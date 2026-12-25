@@ -106,7 +106,10 @@ pip_project() {
   source "$RUNNER_TEMP/venv-${dir//\//_}/bin/activate"
   python -m pip install -q --upgrade pip
   for req in requirements*.txt; do [[ -f "$req" ]] && pip install -r "$req"; done
-  [[ -f Pipfile ]] && pip install -q pipenv && pipenv install --system --deploy
+  if [[ -f Pipfile ]]; then
+    pip install -q pipenv
+    pipenv install --system --deploy
+  fi
   if [[ -f setup.py ]] || grep -q '^\[project\]' pyproject.toml 2> /dev/null; then pip install .; fi
   run_pytest
 }
