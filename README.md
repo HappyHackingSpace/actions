@@ -43,3 +43,30 @@ jobs:
     with:
       runs-on: hhs
 ```
+
+## Link check
+
+Reusable [lychee](https://github.com/lycheeverse/lychee) link checker for markdown-heavy repos (awesome lists, docs). Dead links fail the run; 429s are tolerated and results are cached for a day.
+
+```yaml
+name: Link Check
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.md"]
+  pull_request:
+    paths: ["**.md"]
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    uses: HappyHackingSpace/actions/.github/workflows/link-check.yaml@v1
+```
+
+Inputs: `paths` (default `'**/*.md'`), `extra-args` (passed to lychee, e.g. `--exclude twitter.com`), `runs-on` (default `ubuntu-latest`; private repositories pass `hhs`).
