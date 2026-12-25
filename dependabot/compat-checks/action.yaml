@@ -40,6 +40,15 @@ runs:
     - if: inputs.ecosystem == 'uv'
       uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
 
+    - if: inputs.ecosystem == 'nuget'
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        global-json-file: ${{ steps.plan.outputs.global-json-file }}
+        # Both supported SDKs, so projects on either target framework can build and run their tests.
+        dotnet-version: |
+          9.0.x
+          10.0.x
+
     - if: steps.plan.outputs.checked == 'true'
       shell: bash
       env:

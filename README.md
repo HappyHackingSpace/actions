@@ -28,8 +28,8 @@ jobs:
 A PR is merged only when:
 
 1. the update is not a semver major,
-2. [`dependabot/compat-checks`](dependabot/compat-checks) passes: it installs, builds and tests every project of the updated ecosystem (npm, pnpm, yarn, bun, Go, pip, uv, Docker, Compose),
-3. [`pr/wait-checks`](pr/wait-checks) sees every other check on the PR pass. For ecosystems without a compat check (GitHub Actions, Gradle, NuGet, Swift, ...) at least one such check must exist.
+2. [`dependabot/compat-checks`](dependabot/compat-checks) passes: it installs, builds and tests every project of the updated ecosystem (npm, pnpm, yarn, bun, Go, pip, uv, NuGet, Docker, Compose),
+3. [`pr/wait-checks`](pr/wait-checks) sees every other check on the PR pass. For ecosystems without a compat check (GitHub Actions, Gradle, Swift, ...) at least one such check must exist.
 
 Merges use `GITHUB_TOKEN`, so they do not trigger `push` workflows.
 
